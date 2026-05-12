@@ -1,0 +1,150 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* ========================================= */
+/* RESET E FUNDO GERAL (Visual Clean)        */
+/* ========================================= */
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+body { background-color: #f8fafc; color: #1e293b; padding: 20px; }
+.container { max-width: 1200px; margin: 0 auto; }
+
+.tela { display: block; animation: fadeIn 0.4s ease-out; }
+.oculta { display: none !important; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ========================================= */
+/* CABEÇALHOS                                */
+/* ========================================= */
+header { margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center;}
+header h1 { font-size: 1.8em; color: #0f172a; font-weight: 700; letter-spacing: -0.5px; }
+header p { color: #64748b; margin-top: 5px; font-size: 0.95em; }
+
+#mesAnoExibicao { font-size: 1.4em; font-weight: 600; color: #334155; min-width: 160px; text-align: center; }
+#btnMesAnterior, #btnMesProximo { color: #64748b !important; background: transparent; border: none; font-size: 1.5em; transition: 0.2s; padding: 5px 10px; border-radius: 8px; cursor: pointer;}
+#btnMesAnterior:hover, #btnMesProximo:hover { background: #e2e8f0; color: #0f172a !important; }
+
+/* ========================================= */
+/* SESSÕES BRANCAS (O "Sutil")               */
+/* ========================================= */
+.form-section, .tabela-section { 
+    background: #ffffff; padding: 28px; border-radius: 12px; margin-bottom: 25px; 
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02); border: 1px solid #e2e8f0;
+}
+h2 { font-size: 1.1em; font-weight: 600; color: #334155; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+/* ========================================= */
+/* FORMULÁRIOS E INPUTS                      */
+/* ========================================= */
+/* ========================================= */
+/* FORMULÁRIOS E INPUTS                      */
+/* ========================================= */
+form { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; align-items: start; }
+input, select { 
+    padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 6px; width: 100%; font-size: 0.9em; color: #334155; background: #fff; transition: all 0.2s ease; outline: none;
+}
+input:focus, select:focus { border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15); }
+
+/* Correção da área de Fatura do Cartão */
+#formCartao > div {
+    grid-column: 1 / -1; /* Faz a caixinha ocupar a linha inteira de baixo */
+    background: #f8fafc;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    margin-top: 5px;
+}
+#formCartao > div label {
+    display: block; margin-bottom: 10px; font-size: 0.85em; font-weight: 600; color: #475569;
+}
+#formCartao > div > div {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 15px;
+}
+
+/* ========================================= */
+/* BOTÕES GLOBAIS                            */
+/* ========================================= */
+button { cursor: pointer; font-weight: 600; border: none; border-radius: 6px; transition: all 0.2s ease; font-size: 0.9em; padding: 12px; }
+.btn-primario { background: #1e293b; color: white; grid-column: 1 / -1; width: 100%; }
+.btn-primario:hover { background: #0f172a; }
+.btn-secundario { background: #3b82f6; color: white; grid-column: 1 / -1; }
+.btn-secundario:hover { background: #2563eb; }
+
+/* ========================================= */
+/* LISTAS DE CONFIGURAÇÃO (O Visual Aprovado)*/
+/* ========================================= */
+.lista-simples { list-style: none; padding: 0; margin-top: 15px; display: grid; gap: 10px; }
+.lista-simples li { 
+    background: #ffffff; border: 1px solid #e2e8f0; padding: 12px 16px; border-radius: 8px; 
+    display: flex; justify-content: space-between; align-items: center; font-weight: 500;
+    color: #475569; font-size: 0.9em;
+}
+
+/* Botão "X" sutil */
+.lista-simples li button {
+    background: #fee2e2 !important; color: #ef4444 !important; border-radius: 6px !important; padding: 4px 8px !important; font-size: 0.85em; font-weight: 700; width: auto !important; margin: 0;
+}
+.lista-simples li button:hover { background: #ef4444 !important; color: #ffffff !important; }
+
+/* ========================================= */
+/* CARDS DO DASHBOARD (Gradients)            */
+/* ========================================= */
+.dashboard { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 35px; }
+.card { padding: 20px; border-radius: 12px; color: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+.card h3 { font-size: 0.85em; font-weight: 500; margin-bottom: 8px; opacity: 0.9; text-transform: uppercase; letter-spacing: 0.5px;}
+.card p { font-size: 1.8em; font-weight: 700; }
+
+.card-renda { background: linear-gradient(135deg, #10b981, #059669); }
+.card-gasto { background: linear-gradient(135deg, #ef4444, #dc2626); }
+.card-investimento { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+.card-saldo { background: linear-gradient(135deg, #475569, #1e293b); }
+.card-previsto { background: linear-gradient(135deg, #f59e0b, #d97706); }
+
+/* ========================================= */
+/* BARRINHAS DE PROGRESSO                    */
+/* ========================================= */
+#progressoCategorias { margin-top: 15px !important; gap: 15px !important; }
+.progresso-card { background: #ffffff; padding: 15px; border-radius: 8px; border: 1px solid #e2e8f0; }
+.progresso-card h4 { font-size: 0.9em; color: #334155; margin-bottom: 10px; }
+.progresso-barra-fundo { background: #f1f5f9; height: 8px; border-radius: 10px; overflow: hidden; margin: 10px 0; }
+.progresso-barra-preenchimento { background: #94a3b8; height: 100%; transition: width 0.3s; }
+.progresso-textos { display: flex; justify-content: space-between; font-size: 0.8em; color: #64748b; font-weight: 500;}
+
+.meta-estourada .progresso-barra-preenchimento { background: #ef4444; }
+.meta-investimento .progresso-barra-preenchimento { background: #10b981; }
+
+/* ========================================= */
+/* TABELA VIP (Limpa, Sutil e sem Emojis)    */
+/* ========================================= */
+.tabela-section { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; min-width: 800px; margin-top: 10px;}
+th { background: #f8fafc; color: #64748b; font-size: 0.75em; text-transform: uppercase; letter-spacing: 0.5px; padding: 14px 12px; border-bottom: 1px solid #e2e8f0; font-weight: 600; text-align: left;}
+td { padding: 16px 12px; border-bottom: 1px solid #f1f5f9; color: #334155; font-size: 0.85em; vertical-align: middle;}
+
+/* Badges (Pílulas) de Status - Visual Translucido Sutil */
+.badge-status { padding: 4px 10px; border-radius: 12px; font-size: 0.8em; font-weight: 600; text-transform: uppercase; display: inline-block; letter-spacing: 0.5px; }
+.status-pago { background: #d1fae5; color: #065f46; } /* Verde sutil */
+.status-pendente { background: #fef3c7; color: #92400e; } /* Laranja sutil */
+
+/* Coluna de Categoria */
+.badge-categoria { background: #f1f5f9; color: #475569; padding: 4px 8px; border-radius: 6px; font-weight: 500; font-size: 0.9em;}
+
+/* Coluna de Valor */
+td:nth-child(6) { font-weight: 600; color: #0f172a; font-size: 0.95em;}
+
+/* Botões de Ação na Tabela (Com Textos e Cores Sutis) */
+.btn-acao { 
+    padding: 6px 12px; border-radius: 6px; font-size: 0.85em; font-weight: 600; border: none; margin-right: 5px; width: auto !important; display: inline-block; transition: 0.2s;
+}
+.btn-acao-pago { background: #10b981; color: white; }
+.btn-acao-pago:hover { background: #059669; }
+
+.btn-acao-editar { background: #f1f5f9; color: #475569; border: 1px solid #e2e8f0;} /* Fundo cinza clarinho */
+.btn-acao-editar:hover { background: #e2e8f0; }
+
+.btn-acao-excluir { background: #fee2e2; color: #ef4444; } /* O mesmo "sutil" vermelho das configs */
+.btn-acao-excluir:hover { background: #f87171; color: white; }
+
+@media (max-width: 768px) {
+    header { flex-direction: column; align-items: flex-start; }
+    header > div { width: 100%; justify-content: space-between !important; margin-top: 15px;}
+    form { grid-template-columns: 1fr; }
+}

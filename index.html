@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão Financeira Mensal</title>
+    <link rel="stylesheet" href="Estilo/style.css">
+</head>
+<body>
+    <div class="container">
+        
+        <div id="telaSetup" class="tela">
+            <header class="header-setup">
+                <h1>Configuração Inicial</h1>
+                <p>Configure seus cartões, metas e rendas para começar.</p>
+            </header>
+
+            <section class="form-section">
+                <h2>1. Cartões de Crédito</h2>
+                <form id="formCartao">
+                    <input type="text" id="nomeCartao" placeholder="Nome (Ex: Nubank, Itaú)" required>
+                    <input type="number" id="melhorDiaCartao" placeholder="Melhor dia (Ex: 8)" min="1" max="31" required>
+                    <input type="number" id="vencimentoCartao" placeholder="Vencimento (Ex: 15)" min="1" max="31" required>
+                    
+                    <div class="caixa-destaque">
+                        <label>Fatura em andamento? (Opcional)</label>
+                        <div class="grid-2-colunas">
+                            <input type="number" id="faturaPendente" placeholder="Valor (R$)" step="0.01" value="0">
+                            <input type="date" id="dataFaturaPendente" title="Vencimento da fatura atual">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-secundario">Salvar Cartão</button>
+                </form>
+                <ul id="listaCartoes" class="lista-simples"></ul>
+            </section>
+
+            <section class="form-section">
+                <h2>2. Categorias Variáveis e Metas</h2>
+                <form id="formCategoria">
+                    <input type="text" id="nomeCategoria" placeholder="Ex: Casa, Moto, Lazer..." required>
+                    <input type="number" id="metaCategoria" placeholder="Meta (R$)" step="0.01" required>
+                    <select id="tipoCategoria" required>
+                        <option value="despesa">Gasto (Limite)</option>
+                        <option value="investimento">Investimento (Objetivo)</option>
+                    </select>
+                    <button type="submit" class="btn-secundario">Salvar Categoria</button>
+                </form>
+                <ul id="listaCategorias" class="lista-simples"></ul>
+            </section>
+
+            <section class="form-section">
+                <h2>3. Metas de Renda (Opcional)</h2>
+                <form id="formRendaMeta">
+                    <input type="text" id="nomeRendaMeta" placeholder="Ex: Salário Primavera" required>
+                    <input type="number" id="valorRendaMeta" placeholder="Valor Esperado (R$)" step="0.01" required>
+                    <button type="submit" class="btn-secundario">Salvar Renda</button>
+                </form>
+                <ul id="listaRendasMetas" class="lista-simples"></ul>
+            </section>
+
+            <section class="form-section">
+                <h2>4. Contas Fixas Automáticas</h2>
+                <form id="formContaFixa">
+                    <input type="text" id="nomeContaFixa" placeholder="Ex: Internet, Consórcio" required>
+                    <input type="number" id="valorContaFixa" placeholder="Valor Padrão (R$)" step="0.01" required>
+                    <input type="number" id="diaVencimentoFixa" placeholder="Dia de Venc." min="1" max="31" required>
+                    <button type="submit" class="btn-secundario">Salvar Conta Fixa</button>
+                </form>
+                <ul id="listaContasFixas" class="lista-simples"></ul>
+            </section>
+
+            <button id="btnAvancar" class="btn-primario btn-grande">Avançar para o Painel ➔</button>
+        </div>
+
+        <div id="telaDashboard" class="tela oculta">
+            <header style="display: flex; flex-direction: column; gap: 15px;">
+                <div style="display: flex; justify-content: space-between; width: 100%; align-items: center;">
+                    <h1>Meu Painel Financeiro</h1>
+                    <button id="btnVoltarConfig" class="btn-secundario" style="width: auto;">⚙️ Config</button>
+                </div>
+                <div style="display: flex; justify-content: center; align-items: center; gap: 15px; background: #fff; padding: 10px; border-radius: 8px;">
+                    <button id="btnMesAnterior" style="background:transparent; border:none; cursor:pointer; font-size:1.5em;">◀</button>
+                    <h2 id="mesAnoExibicao">Mês Ano</h2>
+                    <button id="btnMesProximo" style="background:transparent; border:none; cursor:pointer; font-size:1.5em;">▶</button>
+                </div>
+            </header>
+
+            <section class="dashboard">
+                <div class="card card-renda"><h3>Total Rendas</h3><p id="totalRenda">R$ 0,00</p></div>
+                <div class="card card-gasto"><h3>Total Gastos</h3><p id="totalGasto">R$ 0,00</p></div>
+                <div class="card card-investimento"><h3>Investimentos</h3><p id="totalInvestido">R$ 0,00</p></div>
+                <div class="card card-saldo"><h3>Saldo Atual (Pago)</h3><p id="totalSaldo">R$ 0,00</p></div>
+                <div class="card card-previsto"><h3>Previsto Fim do Mês</h3><p id="totalPrevisto">R$ 0,00</p></div>
+            </section>
+
+            <section class="tabela-section">
+                <h2>Progresso das Metas</h2>
+                <div id="progressoCategorias" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 15px;"></div>
+            </section>
+
+            <section class="form-section">
+                <h2>Nova Transação</h2>
+                <form id="formTransacao">
+                    <input type="text" id="descricao" placeholder="Descrição" required>
+                    <input type="number" id="valor" placeholder="Valor (R$)" step="0.01" required>
+                    <input type="date" id="dataCompra" required>
+                    <select id="tipo" required>
+                        <option value="despesa">Despesa</option>
+                        <option value="renda">Renda</option>
+                        <option value="investimento">Investimento</option>
+                    </select>
+                    <select id="categoriaSelecionada" required></select>
+                    <select id="formaPagamento" required>
+                        <option value="pix">PIX / Dinheiro</option>
+                        <option value="debito">Débito</option>
+                    </select>
+                    <input type="number" id="parcelas" placeholder="Qtd. Parcelas" min="1">
+                    <select id="status">
+                        <option value="pendente">Pendente</option>
+                        <option value="pago">Pago</option>
+                    </select>
+                    <button type="submit" class="btn-primario">Adicionar Lançamento</button>
+                </form>
+            </section>
+
+            <section class="tabela-section">
+                <table id="tabelaTransacoes">
+                    <thead>
+                        <tr><th>Descrição</th><th>Categoria</th><th>Data</th><th>Pagto</th><th>Status</th><th>Valor</th><th>Ações</th></tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </section>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
